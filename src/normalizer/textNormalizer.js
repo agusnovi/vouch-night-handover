@@ -1,4 +1,4 @@
-const { generate } = require('../gemini');
+const { generate } = require('../llm');
 
 const EXTRACTION_PROMPT = (logText) => `
 You are extracting structured events from a hotel night-shift log written by relief staff.

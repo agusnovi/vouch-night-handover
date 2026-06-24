@@ -157,4 +157,4 @@ A night shift runs 23:00–07:00, spanning two calendar dates. Given a `shift_da
 | Reconciler | No | Pure logic, no LLM |
 | Generator | Yes | Write action-first report from thread data |
 
-Model: `gemini-2.0-flash` (Google AI Studio, free tier)
+Model: `claude-haiku-4-5-20251001` (Anthropic API)

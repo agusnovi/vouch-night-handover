@@ -44,6 +44,10 @@ This is the most important constraint in the brief. Our approach:
 
 5. **Prompt injection is quarantined.** Guest-supplied text is wrapped in explicit delimiters in the LLM prompt, with a system instruction warning that this content may be adversarial. Any event where the description contains instruction-like language targeting the system is flagged as `suspicious` before reaching the LLM.
 
+## LLM Choice: Claude (Anthropic)
+
+We use `claude-haiku-4-5-20251001` via the Anthropic API. Haiku is the fastest and most cost-efficient Claude model — sufficient for structured extraction and report generation at this scale.
+
 ## Where AI Helped Most
 
 - Parsing free-text night logs, especially entries written in Mandarin by relief staff. Rule-based parsing would fail here.

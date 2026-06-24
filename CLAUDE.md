@@ -10,7 +10,7 @@ This is a real operational problem: Vouch runs front desks for small hotels over
 
 - **Runtime:** Node.js (v18+)
 - **Framework:** Express
-- **LLM:** Google Gemini API (`gemini-2.0-flash`) — for parsing free-text logs and generating the handover report
+- **LLM:** Anthropic Claude API (`claude-haiku-4-5-20251001`) — for parsing free-text logs and generating the handover report
 - **Deploy:** Railway
 - **Output:** HTML (human-readable) + JSON (machine-readable)
 - **Logging:** Structured JSON logs to stdout
@@ -33,6 +33,7 @@ vouch-night-handover/
 │   └── TASKS.md           # Implementation checklist
 └── src/
     ├── server.js          # Express app entry point
+    ├── llm.js             # Anthropic Claude client
     ├── ingestor/          # Validate and accept raw input
     ├── normalizer/        # Standardize JSON events + parse free text via LLM
     ├── reconciler/        # Track issue threads across nights
@@ -85,7 +86,7 @@ Output — HTML + JSON response
 npm install
 
 # Set environment variable
-export GEMINI_API_KEY=your_key_here
+export ANTHROPIC_API_KEY=your_key_here
 
 # Start server
 npm start
@@ -122,6 +123,6 @@ Logs are written to stdout as newline-delimited JSON, suitable for ingestion by 
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `GEMINI_API_KEY` | Yes | Google AI Studio API key |
+| `ANTHROPIC_API_KEY` | Yes | Anthropic API key (console.anthropic.com) |
 | `PORT` | No | Server port (default: 3000) |
 | `NODE_ENV` | No | `development` or `production` |

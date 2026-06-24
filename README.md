@@ -10,7 +10,7 @@ At the end of every night shift (23:00–07:00), the morning team needs to know 
 
 ### Prerequisites
 - Node.js v18+
-- A [Google AI Studio](https://aistudio.google.com) API key (free)
+- An [Anthropic API key](https://console.anthropic.com)
 
 ### Install & Run
 
@@ -18,7 +18,7 @@ At the end of every night shift (23:00–07:00), the morning team needs to know 
 git clone git@github.com:agusnovi/vouch-night-handover.git
 cd vouch-night-handover
 npm install
-export GEMINI_API_KEY=your_key_here
+export ANTHROPIC_API_KEY=your_key_here
 npm start
 ```
 

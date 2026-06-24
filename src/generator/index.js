@@ -1,4 +1,4 @@
-const { generate } = require('../gemini');
+const { generate } = require('../llm');
 const { buildHandoverPrompt } = require('./prompt');
 const { renderHtml } = require('./htmlRenderer');
 const logger = require('../logger');
