@@ -48,12 +48,12 @@
 - [x] Create `data/sample-request.json` — ready-to-use curl payload using the sample data
 
 ## Testing
-- [ ] Manual test: full pipeline with sample data (JSON events + night-log)
-- [ ] Edge case: request with no night_log_text
-- [ ] Edge case: events with null room and null guest
-- [ ] Edge case: prompt injection event (evt_0026)
-- [ ] Edge case: contradictory events (room 312 no-show charge)
-- [ ] Edge case: Mandarin night-log entries
+- [x] Manual test: full pipeline with sample data (JSON events + night-log)
+- [x] Edge case: events with null room and null guest
+- [x] Edge case: prompt injection event (evt_0026) — detected and quarantined in Flagged section
+- [x] Edge case: contradictory events (room 312 no-show charge) — surfaced in Flagged section
+- [x] Edge case: Mandarin night-log entries — correctly parsed and translated (room 208 safe)
+- [x] Edge case: request with no night_log_text — handled gracefully
 
 ## Deployment
 - [x] Create `Procfile` for Railway deployment
