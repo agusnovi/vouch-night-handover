@@ -39,7 +39,8 @@ async function normalizeNightLog(logText, shiftDate) {
 
   let extracted;
   try {
-    extracted = JSON.parse(raw);
+    const cleaned = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```\s*$/i, '').trim();
+    extracted = JSON.parse(cleaned);
   } catch {
     return [{
       id: 'nl_000',

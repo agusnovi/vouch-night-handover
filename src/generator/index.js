@@ -18,7 +18,8 @@ async function generate_handover(threads, { hotel, shift_date }) {
 
   let parsed;
   try {
-    parsed = JSON.parse(raw);
+    const cleaned = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```\s*$/i, '').trim();
+    parsed = JSON.parse(cleaned);
   } catch {
     logger.error('generator_parse_error', { hotel_id: hotel.id, shift_date, raw: raw.slice(0, 200) });
     throw new Error('Failed to parse handover JSON from LLM');
