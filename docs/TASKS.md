@@ -56,7 +56,7 @@
 - [ ] Edge case: Mandarin night-log entries
 
 ## Deployment
-- [ ] Create `Procfile` for Railway deployment
-- [ ] Set `GEMINI_API_KEY` as Railway environment variable
-- [ ] Deploy and verify with live curl command
-- [ ] Update `README.md` and `docs/API.md` with live URL
+- [x] Create `Procfile` for Railway deployment
+- [x] Set `ANTHROPIC_API_KEY` as Railway environment variable
+- [x] Deploy and verify with live curl command
+- [x] Update `README.md` and `docs/API.md` with live URL

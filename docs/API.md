@@ -2,7 +2,7 @@
 
 ## Base URL
 
-**Production:** `https://vouch-night-handover.up.railway.app`
+**Production:** `https://web-production-1cddc.up.railway.app`
 **Local:** `http://localhost:3000`
 
 ---
@@ -141,7 +141,7 @@ GET /health
 ### Using sample data
 
 ```bash
-curl -X POST https://vouch-night-handover.up.railway.app/handover \
+curl -X POST https://web-production-1cddc.up.railway.app/handover \
   -H "Content-Type: application/json" \
   -d @data/sample-request.json
 ```
@@ -149,7 +149,7 @@ curl -X POST https://vouch-night-handover.up.railway.app/handover \
 ### Minimal request (JSON events only, no night log)
 
 ```bash
-curl -X POST https://vouch-night-handover.up.railway.app/handover \
+curl -X POST https://web-production-1cddc.up.railway.app/handover \
   -H "Content-Type: application/json" \
   -d '{
     "hotel": {
@@ -167,10 +167,11 @@ curl -X POST https://vouch-night-handover.up.railway.app/handover \
 The `html` field in the response is a self-contained HTML document. To open it directly:
 
 ```bash
-curl -s -X POST https://vouch-night-handover.up.railway.app/handover \
+curl -s -X POST https://web-production-1cddc.up.railway.app/handover \
   -H "Content-Type: application/json" \
   -d @data/sample-request.json \
-  | jq -r '.html' > handover.html && open handover.html
+  | python3 -c "import sys,json; print(json.load(sys.stdin)['html'])" \
+  > handover.html && open handover.html
 ```
 
 ---

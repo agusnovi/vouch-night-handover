@@ -6,6 +6,14 @@ A service that automatically generates an action-first night-shift handover repo
 
 At the end of every night shift (23:00–07:00), the morning team needs to know — within 60 seconds — what's on fire, what's pending, and what's just FYI. This service ingests structured front-desk events and free-text night logs, reconciles issues across multiple nights, and produces a grounded handover report.
 
+## Live Demo
+
+```bash
+curl -X POST https://web-production-1cddc.up.railway.app/handover \
+  -H "Content-Type: application/json" \
+  -d @data/sample-request.json
+```
+
 ## Quick Start
 
 ### Prerequisites
@@ -18,30 +26,12 @@ At the end of every night shift (23:00–07:00), the morning team needs to know 
 git clone git@github.com:agusnovi/vouch-night-handover.git
 cd vouch-night-handover
 npm install
-export ANTHROPIC_API_KEY=your_key_here
+cp .env.example .env
+# Edit .env and add your ANTHROPIC_API_KEY
 npm start
 ```
 
 Server runs on `http://localhost:3000`.
-
-### Generate a Handover
-
-```bash
-curl -X POST https://your-deployed-url.railway.app/handover \
-  -H "Content-Type: application/json" \
-  -d '{
-    "hotel": {
-      "id": "lumen-sg",
-      "name": "Lumen Boutique Hotel",
-      "timezone": "+08:00"
-    },
-    "shift_date": "2026-05-30",
-    "events": [...],
-    "night_logs": "..."
-  }'
-```
-
-See [docs/API.md](docs/API.md) for the full request format and a working sample payload.
 
 ### Using the Sample Data
 
